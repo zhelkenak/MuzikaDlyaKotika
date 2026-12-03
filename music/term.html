@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Термин — MusicEncyclopedia</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>Booking of Knowledge</span>
+        <span class="brand-badge">Music</span>
+      </a>
+      <nav class="top-nav">
+        <a href="index.html#sec-sound">Звук</a>
+        <a href="index.html#sec-mastering-acoustics">Мастеринг</a>
+        <a href="index.html#sec-synth-midi">Синтез и MIDI</a>
+        <a href="index.html#sec-software">Софт</a>
+        <a href="index.html#sec-distribution">Дистрибуция</a>
+        <a href="index.html#sec-law">Право</a>
+        <a href="index.html#sec-promo">Промо</a>
+        <a href="reverb.html">Reverb</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content container">
+    <div class="workspace">
+      <div id="term-article">
+        <div class="empty-state">Загрузка термина...</div>
+      </div>
+
+      <aside>
+        <div class="sidebar-box">
+          <h3>Калькулятор BPM → мс</h3>
+          <div class="tool-field">
+            <label for="bpm-input">Темп трека (BPM)</label>
+            <input id="bpm-input" class="num-input" type="number" min="30" max="300" value="124" style="width:100%;" />
+          </div>
+          <div id="bpm-result" class="tool-result"></div>
+        </div>
+
+        <div class="sidebar-box">
+          <h3>Недавно открытые</h3>
+          <ul id="recent-history" class="history-list"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/tools.js"></script>
+  <script src="js/term.js"></script>
+</body>
+</html>

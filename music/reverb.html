@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverb (Реверберация) — MusicEncyclopedia</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>Booking of Knowledge</span>
+        <span class="brand-badge">Music</span>
+      </a>
+      <nav class="top-nav">
+        <a href="index.html#sec-sound" class="active">Звук</a>
+        <a href="index.html#sec-mastering-acoustics">Мастеринг</a>
+        <a href="index.html#sec-synth-midi">Синтез и MIDI</a>
+        <a href="index.html#sec-software">Софт</a>
+        <a href="index.html#sec-distribution">Дистрибуция</a>
+        <a href="index.html#sec-law">Право</a>
+        <a href="index.html#sec-promo">Промо</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content container">
+    <div class="breadcrumbs">
+      <a href="index.html">Главная</a> / <a href="index.html#sec-sound">Звук</a> / <strong>Reverb</strong>
+    </div>
+
+    <div class="workspace">
+      <article class="article-card">
+        <div class="tags" style="margin-bottom:10px;">
+          <span class="tag">Звук</span>
+          <span class="tag">Пространственная обработка</span>
+        </div>
+        <h1>Reverb (Реверберация)</h1>
+        <p class="section-desc">
+          Совокупность плотных отражений звука от поверхностей пространства, формирующая глубину, объём и ощущение дистанции.
+        </p>
+
+        <div class="callout-summary">
+          <strong>Кратко (памятка):</strong> Реверберация = ранние отражения + затухающий хвост. На шине возврата (Send/Return) ставь Wet 100%, подрезай лишний низ до входа в ревер и подбирай Pre-delay под читаемость партии или сетку темпа.
+        </div>
+
+        <h2>Как это устроено</h2>
+        <p>
+          В реальном помещении звук доходит до слушателя напрямую, затем приходят первые крупные отражения от стен, пола и потолка, а следом — тысячи плотных переотражений, сливающихся в затухающий хвост. В продакшене это воссоздают алгоритмические ревербераторы, импульсные свертки (IR), пружинные и пластинчатые модули.
+        </p>
+
+        <h2>Подразделы и параметры Reverb</h2>
+        <div class="subtopic-list">
+          <div class="subtopic-item">
+            <strong>Pre-delay (Предзадержка)</strong>
+            <span>Пауза между прямым звуком и началом хвоста реверберации (в миллисекундах). Отделяет исходный звук от «облака» эффекта, сохраняя разборчивость речи и чёткость атак.</span>
+          </div>
+          <div class="subtopic-item">
+            <strong>Decay / RT60 (Время затухания)</strong>
+            <span>Длительность затухания хвоста. Короткий decay удерживает плотность в быстрых партиях, длинный создаёт простор в пэдах, балладах и переходах.</span>
+          </div>
+          <div class="subtopic-item">
+            <strong>Damping (Заглушение высоких / низких частот)</strong>
+            <span>Скорость затухания отдельных частотных полос внутри хвоста. В живых пространствах высокие частоты гаснут быстрее низких.</span>
+          </div>
+          <div class="subtopic-item">
+            <strong>Wet / Dry (Соотношение обработанного и исходного сигнала)</strong>
+            <span>Баланс чистого сигнала (Dry) и эффекта (Wet). На шине возврата (Send/Return) на самом плагине обычно выставляют 100% Wet, а уровень регулируют фейдером шины.</span>
+          </div>
+          <div class="subtopic-item">
+            <strong>Send / Return (Маршрутизация через шину)</strong>
+            <span>Посыл копии сигнала с нескольких треков на один ревербератор. Объединяет элементы в общем пространстве, экономит CPU и позволяет отдельно эквализировать или компрессировать хвост.</span>
+          </div>
+        </div>
+
+        <h2>Цепочка связанных терминов</h2>
+        <div id="reverb-related">
+          <div class="related-list">
+            <a class="related-pill" href="term.html?id=delay">Delay (Задержка / Эхо) →</a>
+            <a class="related-pill" href="term.html?id=send-return">Send / Return (Посыл и возврат) →</a>
+            <a class="related-pill" href="term.html?id=eq">EQ (Эквалайзер) →</a>
+            <a class="related-pill" href="term.html?id=buffer-size">Buffer Size и Latency →</a>
+          </div>
+        </div>
+      </article>
+
+      <aside>
+        <div class="sidebar-box">
+          <h3>Подбор таймингов под BPM</h3>
+          <div class="tool-field">
+            <label for="bpm-input">Темп трека (BPM)</label>
+            <input id="bpm-input" class="num-input" type="number" min="30" max="300" value="124" style="width:100%;" />
+          </div>
+          <div id="bpm-result" class="tool-result"></div>
+        </div>
+
+        <div class="sidebar-box">
+          <h3>Недавно открытые</h3>
+          <ul id="recent-history" class="history-list"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/tools.js"></script>
+  <script src="js/reverb.js"></script>
+</body>
+</html>

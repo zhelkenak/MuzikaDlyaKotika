@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MusicEncyclopedia — Энциклопедия по музыкальному продакшену</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>Booking of Knowledge</span>
+        <span class="brand-badge">Music</span>
+      </a>
+      <nav class="top-nav">
+        <a href="#sec-sound">Звук</a>
+        <a href="#sec-mastering-acoustics">Мастеринг</a>
+        <a href="#sec-synth-midi">Синтез и MIDI</a>
+        <a href="#sec-software">Софт</a>
+        <a href="#sec-distribution">Дистрибуция</a>
+        <a href="#sec-law">Право</a>
+        <a href="#sec-promo">Промо</a>
+        <a href="reverb.html">Reverb</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content container">
+    <section class="hero-box">
+      <h1>Энциклопедия по музыкальному продакшену и индустрии</h1>
+      <p>
+        Справочник для новичков и быстрая студийная памятка: обработка сигнала, мастеринг, синтез,
+        архитектура плагинов, дистрибуция, право и промо.
+      </p>
+      <div class="search-row">
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="Поиск термина или параметра (reverb, pre-delay, lufs, midi, isrc, сэмплы)..."
+        />
+        <select id="section-filter" class="select-input" aria-label="Фильтр по разделу">
+          <option value="all">Все разделы</option>
+        </select>
+        <button id="reset-filters" class="btn btn-secondary" type="button">Сбросить</button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div id="catalog-container"></div>
+
+      <aside>
+        <div class="sidebar-box">
+          <h3>Калькулятор BPM → мс</h3>
+          <div class="tool-field">
+            <label for="bpm-input">Темп трека (BPM)</label>
+            <input id="bpm-input" class="num-input" type="number" min="30" max="300" value="124" style="width:100%;" />
+          </div>
+          <div id="bpm-result" class="tool-result"></div>
+        </div>
+
+        <div class="sidebar-box">
+          <h3>Задержка буфера (Latency)</h3>
+          <div class="tool-field">
+            <label for="sr-select">Sample Rate</label>
+            <select id="sr-select" class="select-input" style="width:100%;">
+              <option value="44100">44 100 Hz</option>
+              <option value="48000" selected>48 000 Hz</option>
+              <option value="96000">96 000 Hz</option>
+            </select>
+          </div>
+          <div class="tool-field">
+            <label for="buf-select">Buffer Size (samples)</label>
+            <select id="buf-select" class="select-input" style="width:100%;">
+              <option value="64">64</option>
+              <option value="128" selected>128</option>
+              <option value="256">256</option>
+              <option value="512">512</option>
+              <option value="1024">1024</option>
+            </select>
+          </div>
+          <div id="latency-result" class="tool-result"></div>
+        </div>
+
+        <div class="sidebar-box">
+          <h3>Калькулятор сплита / доли</h3>
+          <div class="tool-field">
+            <label for="split-amount">Сумма выплат / дохода</label>
+            <input id="split-amount" class="num-input" type="number" min="0" step="0.01" value="1000" style="width:100%;" />
+          </div>
+          <div class="tool-field">
+            <label for="split-pct">Доля участника (%)</label>
+            <input id="split-pct" class="num-input" type="number" min="0" max="100" step="0.1" value="25" style="width:100%;" />
+          </div>
+          <div id="split-result" class="tool-result"></div>
+        </div>
+
+        <div class="sidebar-box">
+          <h3>Недавно открытые</h3>
+          <ul id="recent-history" class="history-list"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/tools.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
